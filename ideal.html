@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEAL home appliances | Factory Outlets</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+font-family: 'Outfit', 'Segoe UI', sans-serif;
+scroll-behavior: smooth;
+}
+body {
+background-color: #ffffff;
+color: #0f172a;
+overflow-x: hidden;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+#snowCanvas {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 10;
+}
+.hero-slide {
+opacity: 0;
+transform: translateX(24px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+pointer-events: none;
+position: absolute;
+inset: 0;
+}
+.hero-slide.active {
+opacity: 1;
+transform: translateX(0);
+pointer-events: auto;
+position: relative;
+}
+.glass-card {
+background: #ffffff;
+border: 1px solid #e2e8f0;
+transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glass-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 20px 35px -10px rgba(7, 25, 54, 0.14);
+border-color: #071936;
+}
+@keyframes softPulse {
+0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+.pulse-badge {
+animation: softPulse 2.4s infinite;
+}
+@keyframes luxuryShine {
+0%, 100% {
+text-shadow: 0 0 0 rgba(7, 25, 54, 0);
+transform: translateY(0);
+}
+50% {
+text-shadow: 0 6px 18px rgba(7, 25, 54, 0.16);
+transform: translateY(-1px);
+}
+}
+.brand-luxury-title {
+background: linear-gradient(90deg, #071936 0%, #163a70 45%, #071936 100%);
+background-size: 200% auto;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+animation: luxuryShine 4.5s ease-in-out infinite;
+}
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(18px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.reveal-item {
+opacity: 0;
+transform: translateY(18px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-item.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+.animate-card {
+animation: fadeUp 0.4s ease both;
+}
+#toast {
+transform: translateY(120%);
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+opacity: 0;
+}
+#toast.show {
+transform: translateY(0);
+opacity: 1;
+}
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-amber-400 selection:text-[#071936]">
+
+<!-- TOP ANNOUNCEMENT BAR (WHITE) -->
+<div class="bg-white text-[#071936] text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-slate-200">
+🎄 Christmas Festival Seconds Sale is LIVE! • Easy Monthly EMI Available with <span class="font-bold">Bajaj Finserv</span> • Call: +91 8891036215
+</div>
+
+<!-- MAIN STICKY HEADER (WHITE BACKGROUND + FREE HEADING + MENU AFTER HEADING) -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+<!-- Heading Free on White + Menu After It + Mobile Actions -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<button onclick="goHome()" class="flex items-center gap-3 py-1 text-left focus:outline-none group">
+<div class="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">
+<svg class="w-5 h-5 text-[#071936]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/>
+<path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-6a1 1 0 011-1h4a1 1 0 011 1v6"/>
+</svg>
+</div>
+<div>
+<div class="text-base sm:text-xl font-extrabold tracking-tight leading-none brand-luxury-title">IDEAL <span class="font-semibold">home appliances</span></div>
+<div class="text-[10px] uppercase tracking-[0.22em] text-[#071936]/80 font-bold mt-0.5">Factory Outlets</div>
+</div>
+</button>
+
+<!-- Mobile Login & Cart -->
+<div class="flex items-center gap-2 md:hidden">
+<button onclick="openLoginModal()" id="loginBtnMobile" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071936] border border-slate-200 transition" aria-label="Login">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.68 0-5.22-.58-7.5-1.65z"/>
+</svg>
+</button>
+<button onclick="openCartDrawer()" class="relative p-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#071936] font-bold transition" aria-label="Cart">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+</svg>
+<span id="cartCountMobile" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+</button>
+</div>
+</div>
+
+<!-- 3-Bar Hamburger Menu Button AFTER Heading -->
+<div class="flex items-center">
+<button onclick="openMobileMenu()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-amber-400 transition shadow-sm text-xs font-bold" aria-label="Open menu">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+</svg>
+<span class="text-white">Menu</span>
+</button>
+</div>
+</div>
+
+<!-- Live Search Bar -->
+<div class="relative flex-1 max-w-xl w-full">
+<div class="relative">
+<svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+</svg>
+<input
+type="text"
+id="searchInput"
+oninput="handleSearch(this.value)"
+onkeydown="if(event.key==='Enter'){event.preventDefault();handleSearch(this.value);}"
+placeholder="Search products e.g. LG Fridge, AC, Mixer..."
+class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#071936] focus:bg-white"
+>
+<button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" aria-label="Clear search">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+</svg>
+</button>
+</div>
+</div>
+
+<!-- Desktop Login & Cart Buttons -->
+<div class="hidden md:flex items-center gap-3">
+<button onclick="openLoginModal()" id="loginBtnDesktop" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071936] text-sm font-semibold border border-slate-200 transition">
+<svg class="w-4 h-4 text-[#071936]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.68 0-5.22-.58-7.5-1.65z"/>
+</svg>
+<span id="loginLabel">Login</span>
+</button>
+<button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-white text-sm font-bold shadow-sm transition">
+<svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+</svg>
+<span>Cart</span>
+<span id="cartCountDesktop" class="ml-0.5 bg-amber-400 text-[#071936] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- SLIDE-OUT 3-BAR MENU DRAWER (ALL CATEGORIES & SECTIONS INSIDE) -->
+<div id="mobileMenuOverlay" onclick="closeMobileMenu()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
+<aside id="mobileMenuDrawer" class="fixed top-0 left-0 h-full w-72 bg-[#071936] text-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+<div class="p-5 border-b border-white/10 flex items-center justify-between">
+<div>
+<div class="font-extrabold text-base text-white">IDEAL <span class="text-amber-400">Menu</span></div>
+<div class="text-[11px] text-blue-200">Kakkur • Kunnamangalam • Vazhakkad</div>
+</div>
+<button onclick="closeMobileMenu()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20" aria-label="Close menu">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div class="p-4 space-y-1.5 flex-1 overflow-y-auto text-sm font-semibold">
+<button onclick="goHome(); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl bg-amber-400 text-[#071936] font-bold">Home</button>
+<button onclick="quickJump('refrigerator'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">Refrigerator</button>
+<button onclick="quickJump('washing'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">Washing Machine</button>
+<button onclick="quickJump('ac'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">AC</button>
+<button onclick="quickJump('tv'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">TV</button>
+<button onclick="quickJump('microwave'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">Microwave</button>
+<button onclick="quickJump('mixer'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">Mixer</button>
+<button onclick="openCategory('cookware'); closeMobileMenu();" class="w-full text-left px-4 py-2.5 rounded-xl hover:bg-white/10">Cookware</button>
+<a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 text-amber-300">About Us</a>
+<a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10">Contact</a>
+</div>
+<div class="p-4 border-t border-white/10 space-y-2">
+<a href="tel:+918891036215" class="block w-full text-center py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">📞 Call +91 8891036215</a>
+<button onclick="closeMobileMenu(); openChatWidget();" class="w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white text-sm font-bold">💬 AI Chat</button>
+</div>
+</aside>
+
+<!-- HERO SECTION (WHITE WRAPPER + DARK BLUE CARD) -->
+<section id="heroSection" class="bg-white py-8 sm:py-10">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="relative bg-[#071936] text-white rounded-3xl overflow-hidden shadow-xl p-8 sm:p-12 lg:p-14">
+<canvas id="snowCanvas"></canvas>
+<div class="relative z-20">
+<div id="carouselContainer" class="relative min-h-[260px] flex items-center">
+<div class="hero-slide active w-full" data-slide="0">
+<div class="grid md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-8 text-center md:text-left">
+<span class="pulse-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-[#071936] text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-4">
+🎄 Christmas Festival Seconds Sale
+</span>
+<h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-3">
+Upgrade Your Home This <span class="text-amber-400">Christmas</span> at Unbeatable Prices
+</h2>
+<p class="text-blue-100 text-base sm:text-lg max-w-2xl mb-6 mx-auto md:mx-0">
+Huge savings on top-brand factory-second refrigerators, ACs, washing machines, smart TVs, and kitchen essentials.
+</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-3">
+<button onclick="scrollToProducts()" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#071936] font-bold transition">
+Explore Deals →
+</button>
+<button onclick="openChatWidget()" class="px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold transition">
+Ask AI Chat
+</button>
+</div>
+</div>
+<div class="hidden md:flex md:col-span-4 justify-center">
+<div class="w-52 h-52 rounded-3xl bg-white/10 border border-amber-400/30 flex flex-col items-center justify-center p-6 text-center">
+<div class="text-6xl mb-3">🎄</div>
+<div class="text-amber-300 font-extrabold text-2xl">UP TO 50% OFF</div>
+<div class="text-blue-100 text-sm mt-1">Limited Festive Stock</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="hero-slide w-full" data-slide="1">
+<div class="grid md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-8 text-center md:text-left">
+<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-400/20 border border-blue-300/40 text-blue-100 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+✓ Quality-Checked Factory Outlets
+</span>
+<h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-3">
+Trusted <span class="text-amber-400">Factory-Second</span> Home Appliances
+</h2>
+<p class="text-blue-100 text-base sm:text-lg max-w-2xl mb-6 mx-auto md:mx-0">
+Inspected models from LG, Samsung, Whirlpool, Bosch, Panasonic, Godrej, Voltas &amp; Liebherr.
+</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-3">
+<button onclick="openCategory('kitchen')" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#071936] font-bold transition">
+Browse Refrigerators
+</button>
+<button onclick="openCategory('home')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold transition">
+Browse Home Appliances
+</button>
+</div>
+</div>
+<div class="hidden md:flex md:col-span-4 justify-center">
+<div class="w-52 h-52 rounded-3xl bg-white/10 border border-white/20 flex flex-col items-center justify-center p-6 text-center">
+<div class="text-5xl mb-3">✓</div>
+<div class="text-white font-extrabold text-xl">100% Checked</div>
+<div class="text-blue-200 text-sm mt-1">3 Factory Outlets</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="hero-slide w-full" data-slide="2">
+<div class="grid md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-8 text-center md:text-left">
+<span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#071936] text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-4">
+💳 Easy EMI Option Available
+</span>
+<h2 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-3">
+Bring Home More Today with <span class="text-amber-400">Bajaj Finserv</span> EMI
+</h2>
+<p class="text-blue-100 text-base sm:text-lg max-w-2xl mb-6 mx-auto md:mx-0">
+Easy monthly installments at Kunnamangalam, Kakkur &amp; Vazhakkad showrooms.
+</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-3">
+<a href="#emi-section" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#071936] font-bold transition">
+EMI Details →
+</a>
+</div>
+</div>
+<div class="hidden md:flex md:col-span-4 justify-center">
+<div class="w-52 h-52 rounded-3xl bg-white/10 border-2 border-amber-400/50 flex flex-col items-center justify-center p-6 text-center">
+<div class="text-xs uppercase tracking-widest text-blue-200 font-bold mb-1">Finance Partner</div>
+<div class="text-2xl font-extrabold text-white">BAJAJ</div>
+<div class="text-xl font-bold text-amber-400">FINSERV</div>
+<div class="mt-3 text-xs bg-white/15 px-3 py-1 rounded-full text-white font-semibold">Easy Monthly EMI</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="flex items-center justify-between mt-7">
+<div class="flex items-center gap-2" id="carouselDots">
+<button onclick="goToSlide(0)" class="w-8 h-2.5 rounded-full bg-amber-400 transition-all" aria-label="Slide 1"></button>
+<button onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 2"></button>
+<button onclick="goToSlide(2)" class="w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 3"></button>
+</div>
+<div class="flex items-center gap-2">
+<button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-amber-400 hover:text-[#071936] flex items-center justify-center transition" aria-label="Previous slide">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+</button>
+<button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-amber-400 hover:text-[#071936] flex items-center justify-center transition" aria-label="Next slide">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EMI BANNER (WHITE) -->
+<section id="emi-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 reveal-item">
+<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="shrink-0 w-14 h-14 rounded-2xl bg-[#071936] flex flex-col items-center justify-center text-white">
+<span class="text-[10px] font-extrabold tracking-wider text-amber-400">BAJAJ</span>
+<span class="text-[10px] font-bold tracking-wide">FINSERV</span>
+</div>
+<div>
+<div class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">Easy Finance Available</div>
+<h3 class="text-base sm:text-lg font-extrabold text-[#071936]">Zero/Low Down Payment &amp; Easy Monthly EMI with Bajaj Finserv</h3>
+<p class="text-xs sm:text-sm text-slate-500">Quick documentation and instant approval across all 3 factory outlets.</p>
+</div>
+</div>
+<button onclick="sendQuickChat('Bajaj EMI?')" class="shrink-0 w-full md:w-auto text-center px-5 py-2.5 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-white text-sm font-bold transition">
+Check EMI Eligibility →
+</button>
+</div>
+</section>
+
+<!-- CATALOG -->
+<main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+<div>
+<div id="breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 mb-1 flex items-center gap-1.5 flex-wrap">
+<button onclick="goHome()" class="hover:text-[#071936]">Home</button>
+<span>/</span>
+<span class="text-[#071936] font-semibold">Categories</span>
+</div>
+<h2 id="viewTitle" class="text-2xl sm:text-3xl font-extrabold text-[#071936]">Explore <span class="text-amber-500">Categories</span></h2>
+</div>
+<button id="backBtn" onclick="handleBack()" class="hidden self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 border-[#071936] text-[#071936] hover:bg-[#071936] hover:text-white text-sm font-bold transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+<span id="backBtnLabel">Back</span>
+</button>
+</div>
+
+<div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+<div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+<div class="text-5xl mb-3">🔍</div>
+<h3 class="text-xl font-bold text-[#071936] mb-1">No matching products found</h3>
+<p class="text-slate-500 text-sm mb-5">Try searching for "LG", "Fridge", "AC", "Mixer", or ask AI Chat.</p>
+<div class="flex flex-wrap justify-center gap-3">
+<button onclick="clearSearch()" class="px-5 py-2.5 rounded-xl bg-[#071936] text-white font-semibold text-sm">Reset Search</button>
+<button onclick="openChatWidget()" class="px-5 py-2.5 rounded-xl bg-[#25D366] text-white font-semibold text-sm">Ask AI Chat</button>
+</div>
+</div>
+</main>
+
+<!-- ABOUT US SECTION -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 reveal-item">
+<div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+<div class="max-w-3xl">
+<span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full">About Us</span>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-[#071936] mt-3 mb-3">
+IDEAL home appliances — Quality Factory Seconds at Unbeatable Prices
+</h2>
+<p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+<strong>IDEAL home appliances</strong> is your trusted destination for top-brand <strong>factory-second home appliances</strong> at unbeatable prices. Every appliance is carefully inspected for quality and durability before it reaches our showroom floor. Along with budget-friendly pricing and <strong>Bajaj Finserv EMI</strong> options, our friendly guidance, dedicated customer care, and reliable after-sales service are why families keep choosing us.
+</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="rounded-2xl bg-white border border-slate-200 p-5">
+<div class="text-sm font-extrabold text-[#071936] mb-1">✓ Best Factory-Seconds Price</div>
+<p class="text-xs sm:text-sm text-slate-600">Huge savings on leading brands, with easy monthly EMI options through Bajaj Finserv.</p>
+</div>
+<div class="rounded-2xl bg-white border border-slate-200 p-5">
+<div class="text-sm font-extrabold text-[#071936] mb-1">✓ Trusted Brands &amp; Quality Check</div>
+<p class="text-xs sm:text-sm text-slate-600">Inspected refrigerators, ACs, washing machines, TVs, and kitchen essentials built to last.</p>
+</div>
+<div class="rounded-2xl bg-white border border-slate-200 p-5">
+<div class="text-sm font-extrabold text-[#071936] mb-1">✓ Excellent Customer Care</div>
+<p class="text-xs sm:text-sm text-slate-600">Friendly, quick support from stock enquiries and purchase guidance to delivery and service.</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-t border-slate-200 pt-6">
+<div class="md:col-span-7">
+<h3 class="text-base font-extrabold text-[#071936] mb-3">Our 3 Showrooms</h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+<div class="rounded-xl border border-slate-200 p-3.5">
+<div class="font-bold text-[#071936]">Kakkur</div>
+<div class="text-xs text-slate-500 mt-0.5">Factory Outlet</div>
+</div>
+<div class="rounded-xl border border-slate-200 p-3.5">
+<div class="font-bold text-[#071936]">Kunnamangalam</div>
+<div class="text-xs text-slate-500 mt-0.5">Factory Outlet</div>
+</div>
+<div class="rounded-xl border border-slate-200 p-3.5">
+<div class="font-bold text-[#071936]">Vazhakkad</div>
+<div class="text-xs text-slate-500 mt-0.5">Factory Outlet</div>
+</div>
+</div>
+</div>
+
+<div class="md:col-span-5 bg-[#071936] text-white rounded-2xl p-5">
+<h3 class="text-base font-extrabold text-amber-400 mb-1.5">How to Contact Us</h3>
+<p class="text-xs sm:text-sm text-blue-100 mb-3">
+Call us or message us on WhatsApp directly for today's stock, best prices, and EMI details.
+</p>
+<div class="flex flex-wrap gap-2 text-xs sm:text-sm mb-3">
+<a href="tel:+918891036215" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">📞 +91 8891036215</a>
+<a href="tel:+918078796212" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">📞 +91 8078796212</a>
+</div>
+<a href="https://wa.me/918891036215?text=Hello%20IDEAL%20home%20appliances,%20I%20would%20like%20to%20know%20about%20stock%20and%20prices." target="_blank" class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold text-sm transition">
+WhatsApp Enquiry
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT & SHOWROOMS SECTION -->
+<section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 reveal-item">
+<div class="bg-[#071936] text-white rounded-3xl p-8 sm:p-10 shadow-lg">
+<div class="grid md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-7">
+<span class="text-xs font-bold uppercase tracking-widest text-amber-400">Visit Our Factory Outlets</span>
+<h2 class="text-2xl sm:text-3xl font-extrabold mt-1 mb-4">Contact IDEAL home appliances</h2>
+<p class="text-blue-100 text-sm sm:text-base mb-5">
+<strong>Showrooms:</strong> IDEAL home appliances — Kunnamangalam | Kakkur | Vazhakkad
+</p>
+<div class="flex flex-wrap gap-3 text-sm sm:text-base">
+<a href="tel:+918891036215" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition">
+📞 +91 8891036215
+</a>
+<a href="tel:+918078796212" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition">
+📞 +91 8078796212
+</a>
+</div>
+</div>
+<div class="md:col-span-5 bg-white/10 rounded-2xl p-6 border border-white/15">
+<h3 class="font-bold text-amber-400 text-lg mb-2">Need Instant Price or Stock Check?</h3>
+<p class="text-blue-100 text-sm mb-4">Message us directly on WhatsApp for today's factory-second arrivals and Bajaj Finserv EMI plans.</p>
+<a href="https://wa.me/918891036215?text=Hello,%20I%20would%20like%20to%20enquire%20about%20products%20and%20prices%20at%20IDEAL%20home%20appliances." target="_blank" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold transition">
+Chat on WhatsApp Now
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER (WHITE) -->
+<footer class="bg-white text-slate-600 text-center py-6 px-4 text-sm border-t border-slate-200">
+<p>&copy; 2026 IDEAL home appliances | Factory seconds sales. All Rights Reserved.</p>
+</footer>
+
+<!-- FLOATING PHONE + AI CHAT BUTTONS -->
+<div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+<a href="tel:+918891036215" class="w-12 h-12 rounded-full bg-[#071936] hover:bg-[#0d2b5c] text-amber-400 shadow-xl flex items-center justify-center transition hover:scale-105" aria-label="Call IDEAL home appliances">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+</svg>
+</a>
+<button onclick="toggleChatWidget()" class="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold text-sm shadow-2xl transition hover:scale-105" aria-label="Open AI Chat">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
+</svg>
+<span>AI Chat</span>
+</button>
+</div>
+
+<!-- AI CHAT POPUP (AUTO-RESPONDS IN-PAGE) -->
+<div id="chatWidget" class="hidden fixed bottom-24 right-5 z-50 w-[92vw] max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[72vh]">
+<div class="bg-[#071936] text-white px-4 py-3.5 flex items-center justify-between">
+<div>
+<div class="font-extrabold text-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+IDEAL AI Chat
+</div>
+<div class="text-[11px] text-blue-200">Automatic instant replies</div>
+</div>
+<button onclick="closeChatWidget()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20" aria-label="Close chat">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+
+<div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+<button onclick="sendQuickChat('Hi')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-[#071936]">Hi</button>
+<button onclick="sendQuickChat('Fridge price?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-[#071936]">Fridge price</button>
+<button onclick="sendQuickChat('Bajaj EMI?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-[#071936]">Bajaj EMI</button>
+<button onclick="sendQuickChat('Showrooms?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-300 hover:border-[#071936]">Showrooms</button>
+</div>
+
+<div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs sm:text-sm bg-slate-50">
+<div class="bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3 text-slate-700 shadow-sm">
+Thank you for contacting IDEAL home appliances! Send <strong>Hi</strong> or ask about prices, EMI, or our Kakkur, Kunnamangalam &amp; Vazhakkad showrooms.
+</div>
+</div>
+
+<form onsubmit="handleChatSubmit(event)" class="p-2.5 border-t border-slate-200 bg-white flex gap-2">
+<input id="chatInput" type="text" required placeholder="Type Hi or a question..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#071936]">
+<button type="submit" class="px-3.5 py-2 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-white text-xs font-bold">Send</button>
+</form>
+</div>
+
+<!-- SHOPPING CART DRAWER -->
+<div id="cartOverlay" onclick="closeCartDrawer()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
+<aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+<div class="p-5 bg-[#071936] text-white flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold">Your Shopping Cart</h3>
+<p class="text-xs text-blue-200" id="cartSubtitle">0 items selected</p>
+</div>
+<button onclick="closeCartDrawer()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" aria-label="Close cart">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+<div class="p-5 border-t border-slate-200 bg-slate-50">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-medium text-slate-600">Estimated Total</span>
+<span id="cartTotal" class="text-xl font-extrabold text-[#071936]">₹0</span>
+</div>
+<button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
+Order on WhatsApp
+</button>
+<p class="text-[11px] text-center text-slate-500 mt-2">Final price &amp; Bajaj Finserv EMI confirmed on WhatsApp.</p>
+</div>
+</aside>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='loginModal') closeLoginModal()">
+<div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200">
+<div class="bg-[#071936] p-5 text-white flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold">Customer Login</h3>
+<p class="text-xs text-blue-200">IDEAL home appliances</p>
+</div>
+<button onclick="closeLoginModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20" aria-label="Close login">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+</div>
+<form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
+<input type="text" id="loginName" required placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mobile Number</label>
+<input type="tel" id="loginPhone" required placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm">
+</div>
+<button type="submit" class="w-full py-3 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-white font-bold text-sm transition">
+Continue to Shop
+</button>
+</form>
+</div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#071936] text-white px-5 py-3 rounded-xl shadow-2xl border border-amber-400/40 text-sm font-semibold flex items-center gap-2 pointer-events-none">
+<span class="text-amber-400">✓</span>
+<span id="toastMsg">Added to cart</span>
+</div>
+
+<script>
+const singleDoorBrands = [
+{ brand: "LG", model: "GL-B199", price: 8500, priceText: "₹8,500 onwards" },
+{ brand: "Whirlpool", model: "205 WDE", price: 7900, priceText: "₹7,900 onwards" },
+{ brand: "Panasonic", model: "NR-TH192", price: 8200, priceText: "₹8,200 onwards" },
+{ brand: "Bosch", model: "KSR30", price: 14500, priceText: "₹14,500 onwards" },
+{ brand: "Samsung", model: "RR20C", price: 8900, priceText: "₹8,900 onwards" },
+{ brand: "Godrej", model: "RD Edge", price: 7500, priceText: "₹7,500 onwards" },
+{ brand: "Voltas", model: "RDC205", price: 7800, priceText: "₹7,800 onwards" },
+{ brand: "Liebherr", model: "SFF 1920", price: 15000, priceText: "₹15,000 onwards" }
+];
+
+const doubleDoorBrands = [
+{ brand: "LG", model: "GL-T322", price: 14900, priceText: "₹14,900 onwards" },
+{ brand: "Whirlpool", model: "IF INV 265", price: 13500, priceText: "₹13,500 onwards" },
+{ brand: "Panasonic", model: "NR-TG271", price: 13900, priceText: "₹13,900 onwards" },
+{ brand: "Bosch", model: "KDN30", price: 19900, priceText: "₹19,900 onwards" },
+{ brand: "Samsung", model: "RT28C", price: 14500, priceText: "₹14,500 onwards" },
+{ brand: "Godrej", model: "RT Eon", price: 12900, priceText: "₹12,900 onwards" },
+{ brand: "Voltas", model: "RFF273", price: 13200, priceText: "₹13,200 onwards" },
+{ brand: "Liebherr", model: "TF 2610", price: 21500, priceText: "₹21,500 onwards" }
+];
+
+const microwaveBrands = [
+{ brand: "Panasonic", model: "NN-ST26JM", price: 4500, priceText: "₹4,500 onwards" },
+{ brand: "LG", model: "MC2846SL", price: 5200, priceText: "₹5,200 onwards" }
+];
+
+const mixerBrands = [
+{ brand: "Philips", model: "HL7756", price: 2200, priceText: "₹2,200 onwards" },
+{ brand: "Voltas", model: "VMG-750", price: 1800, priceText: "₹1,800 onwards" },
+{ brand: "Sujata", model: "Dynamix 900W", price: 3500, priceText: "₹3,500 onwards" }
+];
+
+const catalog = {
+kitchen: {
+title: "Kitchen Appliances",
+subtitle: "Refrigerators, microwaves, mixers & cooking essentials.",
+icon: "🍳",
+products: [
+{ id: "single-door", name: "Refrigerator (Single Door)", note: "8 Top Brands • Direct Cool & Inverter models", icon: "🧊", hasBrands: true, brands: singleDoorBrands },
+{ id: "double-door", name: "Refrigerator (Double Door)", note: "8 Top Brands • Frost-Free & Spacious", icon: "❄️", hasBrands: true, brands: doubleDoorBrands },
+{ id: "microwave", name: "Microwave Oven", note: "Panasonic & LG • Solo, Grill & Convection", icon: "🎛️", hasBrands: true, brands: microwaveBrands },
+{ id: "mixer", name: "Mixer Grinder", note: "Philips, Voltas & Sujata • Heavy-duty jars", icon: "⚡", hasBrands: true, brands: mixerBrands },
+{ id: "induction", name: "Induction Cooktop", note: "Energy-efficient models arriving soon", icon: "🔥", comingSoon: true }
+]
+},
+home: {
+title: "Home Appliances",
+subtitle: "ACs, washing machines, smart TVs, sound systems & more.",
+icon: "🏠",
+products: [
+{ id: "ac", name: "Air Conditioner", note: "1 Ton & 1.5 Ton Split / Window ACs", icon: "🌬️", price: 14500, priceText: "₹14,500 onwards" },
+{ id: "washing", name: "Washing Machine", note: "Top Load, Front Load & Semi-Automatic", icon: "🧺", price: 6500, priceText: "₹6,500 onwards" },
+{ id: "tv", name: "Smart & LED TV", note: "32\" to 55\" crisp HD & 4K display", icon: "📺", price: 6900, priceText: "₹6,900 onwards" },
+{ id: "theatre", name: "Home Theatre", note: "Powerful bass & surround sound", icon: "🔊", price: 2800, priceText: "₹2,800 onwards" },
+{ id: "geyser", name: "Water Heater (Geyser)", note: "Storage & instant heating models", icon: "🚿", price: 2900, priceText: "₹2,900 onwards" },
+{ id: "vacuum", name: "Vacuum Cleaner", note: "Dry & wet heavy-duty cleaning", icon: "🧹", price: 2200, priceText: "₹2,200 onwards" }
+]
+},
+cookware: {
+title: "Cookware & Dining",
+subtitle: "Durable cookware, dinnerware & daily dining sets.",
+icon: "🍽️",
+products: [
+{ id: "cooker", name: "Pressure Cooker", note: "Aluminium & Stainless steel", icon: "🍲", price: 650, priceText: "₹650 onwards" },
+{ id: "pan", name: "Non-Stick Pan Set", note: "Scratch-resistant coating", icon: "🍳", price: 550, priceText: "₹550 onwards" },
+{ id: "dinner", name: "Dinner Set", note: "Elegant family dining sets", icon: "🍽️", price: 1100, priceText: "₹1,100 onwards" },
+{ id: "glassware", name: "Glassware Set", note: "Everyday durable glasses", icon: "🥛", price: 450, priceText: "₹450 onwards" }
+]
+}
+};
+
+let currentLevel = "categories";
+let activeCatKey = null;
+let activeProduct = null;
+let cart = [];
+let currentUser = null;
+
+function openMobileMenu() {
+document.getElementById("mobileMenuOverlay").classList.remove("hidden");
+document.getElementById("mobileMenuDrawer").classList.remove("-translate-x-full");
+}
+function closeMobileMenu() {
+document.getElementById("mobileMenuOverlay").classList.add("hidden");
+document.getElementById("mobileMenuDrawer").classList.add("-translate-x-full");
+}
+
+function toggleChatWidget() {
+document.getElementById("chatWidget").classList.toggle("hidden");
+}
+function openChatWidget() {
+document.getElementById("chatWidget").classList.remove("hidden");
+}
+function closeChatWidget() {
+document.getElementById("chatWidget").classList.add("hidden");
+}
+
+function getAssistantReply(q) {
+const t = (q || "").toLowerCase().trim();
+if (t === "hi" || t === "hello" || t === "hey" || t.includes("ഹായ്") || t.includes("ഹലോ")) {
+return "Thank you for contacting IDEAL home appliances! How can I help you today? You can ask about Refrigerator, AC, TV, Washing Machine, Bajaj Finserv EMI, or our Kakkur, Kunnamangalam & Vazhakkad showrooms.";
+}
+if (t.includes("fridge") || t.includes("refrigerator")) {
+return "Thank you for your enquiry! Single-door factory-second refrigerators start from ₹7,500 and double-door models from ₹12,900 onwards (subject to live stock).";
+}
+if (t.includes("emi") || t.includes("bajaj") || t.includes("finance")) {
+return "Thank you for asking! Bajaj Finserv Easy Monthly EMI is available at Kakkur, Kunnamangalam, and Vazhakkad outlets with quick documentation.";
+}
+if (t.includes("showroom") || t.includes("location") || t.includes("address") || t.includes("kakkur") || t.includes("vazhakkad") || t.includes("kunnamangalam")) {
+return "Thank you for reaching out! Our 3 Factory Outlets are at Kakkur, Kunnamangalam, and Vazhakkad. Call +91 8891036215 or +91 8078796212.";
+}
+if (t.includes("ac") || t.includes("washing") || t.includes("tv")) {
+return "Thank you for checking! Factory-second ACs start around ₹14,500, Washing Machines from ₹6,500, and Smart/LED TVs from ₹6,900 onwards.";
+}
+return "Thank you for contacting IDEAL home appliances! For exact today's stock and final pricing, call +91 8891036215 or +91 8078796212.";
+}
+
+function appendChatMessage(text, isUser = false) {
+const box = document.getElementById("chatMessages");
+const div = document.createElement("div");
+div.className = isUser
+? "ml-auto max-w-[85%] bg-[#071936] text-white rounded-2xl rounded-tr-sm p-2.5 shadow-sm"
+: "mr-auto max-w-[90%] bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm p-3 shadow-sm";
+div.textContent = text;
+box.appendChild(div);
+box.scrollTop = box.scrollHeight;
+}
+
+function sendQuickChat(question) {
+openChatWidget();
+appendChatMessage(question, true);
+appendChatMessage(getAssistantReply(question), false);
+}
+
+function handleChatSubmit(e) {
+e.preventDefault();
+const input = document.getElementById("chatInput");
+const q = input.value.trim();
+if (!q) return;
+appendChatMessage(q, true);
+appendChatMessage(getAssistantReply(q), false);
+input.value = "";
+}
+
+function goHome() {
+currentLevel = "categories";
+activeCatKey = null;
+activeProduct = null;
+document.getElementById("searchInput").value = "";
+document.getElementById("clearSearchBtn").classList.add("hidden");
+document.getElementById("emptyState").classList.add("hidden");
+document.getElementById("backBtn").classList.add("hidden");
+document.getElementById("viewTitle").innerHTML = `Explore <span class="text-amber-500">Categories</span>`;
+document.getElementById("breadcrumb").innerHTML = `<span class="text-[#071936] font-semibold">Home</span>`;
+const grid = document.getElementById("catalogGrid");
+grid.innerHTML = Object.entries(catalog).map(([key, cat], i) => `
+<div onclick="openCategory('${key}')" style="animation-delay:${i * 70}ms" class="animate-card glass-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+<div class="h-44 bg-[#071936] flex items-center justify-center relative overflow-hidden">
+<div class="text-7xl drop-shadow-lg select-none">${cat.icon}</div>
+<span class="absolute top-3 right-3 bg-amber-400 text-[#071936] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+${cat.products.length} Items
+</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-extrabold text-[#071936] mb-1.5">${cat.title}</h3>
+<p class="text-slate-500 text-sm mb-5">${cat.subtitle}</p>
+</div>
+<span class="inline-flex items-center gap-1.5 text-sm font-bold text-[#071936]">
+View Products &amp; Prices <span class="text-amber-500">→</span>
+</span>
+</div>
+</div>
+`).join("");
+}
+
+function openCategory(catKey) {
+const cat = catalog[catKey];
+if (!cat) return;
+currentLevel = "products";
+activeCatKey = catKey;
+activeProduct = null;
+document.getElementById("emptyState").classList.add("hidden");
+document.getElementById("backBtn").classList.remove("hidden");
+document.getElementById("backBtnLabel").textContent = "Back to Categories";
+document.getElementById("viewTitle").innerHTML = `${cat.title}`;
+document.getElementById("breadcrumb").innerHTML = `
+<button onclick="goHome()" class="hover:text-[#071936]">Home</button>
+<span>/</span>
+<span class="text-[#071936] font-semibold">${cat.title}</span>
+`;
+const grid = document.getElementById("catalogGrid");
+grid.innerHTML = cat.products.map((prod, i) => {
+if (prod.comingSoon) {
+return `
+<div style="animation-delay:${i * 60}ms" class="animate-card bg-white rounded-2xl border border-dashed border-slate-300 p-6 flex flex-col justify-between">
+<div>
+<div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-4xl mb-4">${prod.icon}</div>
+<span class="inline-block bg-slate-100 text-[#071936] text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Coming Soon</span>
+<h3 class="text-lg font-extrabold text-[#071936] mb-1">${prod.name}</h3>
+<p class="text-slate-500 text-sm">${prod.note}</p>
+</div>
+</div>
+`;
+}
+if (prod.hasBrands) {
+return `
+<div onclick="openBrands('${catKey}', '${prod.id}')" style="animation-delay:${i * 60}ms" class="animate-card glass-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+<div class="h-36 bg-[#071936] flex items-center justify-center relative">
+<span class="text-6xl select-none">${prod.icon}</span>
+<span class="absolute top-3 right-3 bg-white text-[#071936] text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+${prod.brands.length} Brands
+</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-extrabold text-[#071936] mb-1">${prod.name}</h3>
+<p class="text-slate-500 text-sm mb-4">${prod.note}</p>
+</div>
+<span class="text-sm font-bold text-[#071936] inline-flex items-center gap-1">
+View Brands &amp; Prices <span class="text-amber-500">→</span>
+</span>
+</div>
+</div>
+`;
+}
+return renderBuyCard({
+id: prod.id,
+title: prod.name,
+subtitle: prod.note,
+price: prod.price,
+priceText: prod.priceText,
+icon: prod.icon
+}, i);
+}).join("");
+scrollToProducts();
+}
+
+function openBrands(catKey, prodId) {
+const cat = catalog[catKey];
+const prod = cat.products.find(p => p.id === prodId);
+if (!prod || !prod.brands) return;
+currentLevel = "brands";
+activeCatKey = catKey;
+activeProduct = prod;
+document.getElementById("emptyState").classList.add("hidden");
+document.getElementById("backBtn").classList.remove("hidden");
+document.getElementById("backBtnLabel").textContent = `Back to ${cat.title}`;
+document.getElementById("viewTitle").innerHTML = `${prod.name} <span class="text-amber-500">Brands</span>`;
+document.getElementById("breadcrumb").innerHTML = `
+<button onclick="goHome()" class="hover:text-[#071936]">Home</button>
+<span>/</span>
+<button onclick="openCategory('${catKey}')" class="hover:text-[#071936]">${cat.title}</button>
+<span>/</span>
+<span class="text-[#071936] font-semibold">${prod.name}</span>
+`;
+const grid = document.getElementById("catalogGrid");
+grid.innerHTML = prod.brands.map((b, i) => renderBuyCard({
+id: `${prod.id}-${b.brand.toLowerCase()}`,
+title: `${b.brand} ${prod.name}`,
+subtitle: `Model: ${b.model}`,
+price: b.price,
+priceText: b.priceText,
+icon: prod.icon,
+badge: b.brand
+}, i)).join("");
+scrollToProducts();
+}
+
+function renderBuyCard(item, index = 0) {
+const safeTitle = item.title.replace(/'/g, "\\'");
+const waText = encodeURIComponent(`Hello, I want to enquire about ${item.title} (${item.subtitle}, ${item.priceText}) at IDEAL home appliances.`);
+return `
+<div style="animation-delay:${index * 50}ms" class="animate-card glass-card rounded-2xl overflow-hidden flex flex-col">
+<div class="h-32 bg-slate-50 flex items-center justify-center relative border-b border-slate-200">
+<span class="text-5xl select-none">${item.icon}</span>
+${item.badge ? `<span class="absolute top-3 left-3 bg-[#071936] text-amber-400 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">${item.badge}</span>` : ''}
+<span class="absolute bottom-2.5 right-3 text-[10px] font-bold text-slate-600 bg-white px-2 py-0.5 rounded-md border border-slate-200">Bajaj EMI Available</span>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<h4 class="text-lg font-extrabold text-[#071936] leading-snug mb-1">${item.title}</h4>
+<p class="text-xs text-slate-500 font-medium mb-3">${item.subtitle}</p>
+<div class="text-xl font-extrabold text-[#071936] mb-4">${item.priceText}</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button onclick="addToCart('${item.id}', '${safeTitle}', ${item.price}, '${item.priceText}')" class="px-3 py-2.5 rounded-xl bg-[#071936] hover:bg-[#0d2b5c] text-white text-xs font-bold transition">
+Add to Cart
+</button>
+<a href="https://wa.me/918891036215?text=${waText}" target="_blank" class="px-3 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-bold text-center transition">
+WhatsApp
+</a>
+</div>
+</div>
+</div>
+`;
+}
+
+function handleBack() {
+if (currentLevel === "brands" && activeCatKey) {
+openCategory(activeCatKey);
+} else {
+goHome();
+}
+}
+
+function quickJump(target) {
+if (target === "refrigerator") openCategory("kitchen");
+else if (target === "microwave") openBrands("kitchen", "microwave");
+else if (target === "mixer") openBrands("kitchen", "mixer");
+else if (["washing", "ac", "tv"].includes(target)) openCategory("home");
+}
+
+function scrollToProducts() {
+document.getElementById("productsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function handleSearch(query) {
+const q = (query || "").trim().toLowerCase();
+const clearBtn = document.getElementById("clearSearchBtn");
+if (!q) {
+if (clearBtn) clearBtn.classList.add("hidden");
+goHome();
+return;
+}
+if (clearBtn) clearBtn.classList.remove("hidden");
+
+const results = [];
+Object.entries(catalog || {}).forEach(([catKey, cat]) => {
+(cat.products || []).forEach(prod => {
+if (prod.comingSoon) return;
+const catTitle = (cat && cat.title) || "";
+if (prod.hasBrands && Array.isArray(prod.brands)) {
+prod.brands.forEach(b => {
+const fullText = `${b.brand || ""} ${prod.name || ""} ${b.model || ""} ${catTitle}`.toLowerCase();
+if (fullText.includes(q)) {
+results.push({
+id: `${prod.id}-${(b.brand || "").toLowerCase()}`,
+title: `${b.brand || ""} ${prod.name || ""}`.trim(),
+subtitle: `Model: ${b.model || ""}`,
+price: b.price,
+priceText: b.priceText,
+icon: prod.icon,
+badge: b.brand
+});
+}
+});
+} else {
+const fullText = `${prod.name || ""} ${prod.note || ""} ${catTitle}`.toLowerCase();
+if (fullText.includes(q)) {
+results.push({
+id: prod.id,
+title: prod.name,
+subtitle: prod.note || catTitle,
+price: prod.price,
+priceText: prod.priceText,
+icon: prod.icon
+});
+}
+}
+});
+});
+
+currentLevel = "search";
+document.getElementById("backBtn").classList.remove("hidden");
+document.getElementById("backBtnLabel").textContent = "Back to Categories";
+document.getElementById("viewTitle").innerHTML = `Search Results for <span class="text-amber-500">"${query}"</span>`;
+document.getElementById("breadcrumb").innerHTML = `<button onclick="goHome()" class="hover:text-[#071936]">Home</button><span>/</span><span class="text-[#071936] font-semibold">Search (${results.length})</span>`;
+
+const grid = document.getElementById("catalogGrid");
+const empty = document.getElementById("emptyState");
+
+if (results.length === 0) {
+grid.innerHTML = "";
+empty.classList.remove("hidden");
+} else {
+empty.classList.add("hidden");
+grid.innerHTML = results.map((item, idx) => renderBuyCard(item, idx)).join("");
+}
+document.getElementById("productsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function clearSearch() {
+document.getElementById("searchInput").value = "";
+document.getElementById("clearSearchBtn").classList.add("hidden");
+goHome();
+}
+
+function addToCart(id, title, price, priceText) {
+const existing = cart.find(i => i.id === id);
+if (existing) existing.qty += 1;
+else cart.push({ id, title, price, priceText, qty: 1 });
+updateCartUI();
+showToast(`Added "${title}" to cart`);
+}
+
+function removeFromCart(id) {
+cart = cart.filter(i => i.id !== id);
+updateCartUI();
+}
+
+function updateCartUI() {
+const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+document.getElementById("cartCountDesktop").textContent = totalItems;
+document.getElementById("cartCountMobile").textContent = totalItems;
+document.getElementById("cartSubtitle").textContent = `${totalItems} item${totalItems === 1 ? '' : 's'} selected`;
+document.getElementById("cartTotal").textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+const list = document.getElementById("cartItemsList");
+if (cart.length === 0) {
+list.innerHTML = `<div class="text-center py-12 text-slate-400"><div class="text-4xl mb-2">🛒</div><p class="font-semibold text-slate-600">Your cart is empty</p></div>`;
+} else {
+list.innerHTML = cart.map(item => `
+<div class="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-3">
+<div class="min-w-0">
+<h5 class="text-sm font-bold text-[#071936] truncate">${item.title}</h5>
+<p class="text-xs text-slate-500">${item.priceText} × ${item.qty}</p>
+</div>
+<button onclick="removeFromCart('${item.id}')" class="shrink-0 text-xs font-bold text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg">Remove</button>
+</div>
+`).join("");
+}
+}
+
+function openCartDrawer() {
+document.getElementById("cartOverlay").classList.remove("hidden");
+document.getElementById("cartDrawer").classList.remove("translate-x-full");
+}
+function closeCartDrawer() {
+document.getElementById("cartOverlay").classList.add("hidden");
+document.getElementById("cartDrawer").classList.add("translate-x-full");
+}
+
+function checkoutWhatsApp() {
+if (cart.length === 0) {
+showToast("Please add at least one product first");
+return;
+}
+const lines = cart.map((i, idx) => `${idx + 1}. ${i.title} (${i.qty} x ${i.priceText})`);
+const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+const customerInfo = currentUser ? `\nName: ${currentUser.name}\nPhone: ${currentUser.phone}` : "";
+const msg = `Hello IDEAL home appliances,\nI would like to order/enquire about:\n${lines.join('\n')}\nEstimated Total: ₹${total.toLocaleString('en-IN')}${customerInfo}`;
+window.open(`https://wa.me/918891036215?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function openLoginModal() { document.getElementById("loginModal").classList.remove("hidden"); }
+function closeLoginModal() { document.getElementById("loginModal").classList.add("hidden"); }
+function handleLogin(e) {
+e.preventDefault();
+const name = document.getElementById("loginName").value.trim();
+const phone = document.getElementById("loginPhone").value.trim();
+if (!name || !phone) return;
+currentUser = { name, phone };
+document.getElementById("loginLabel").textContent = name.split(" ")[0];
+closeLoginModal();
+showToast(`Welcome, ${name}!`);
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll("#carouselDots button");
+let slideTimer;
+
+function goToSlide(idx) {
+slides[currentSlide].classList.remove("active");
+dots[currentSlide].classList.remove("w-8", "bg-amber-400");
+dots[currentSlide].classList.add("w-2.5", "bg-white/40");
+currentSlide = (idx + slides.length) % slides.length;
+slides[currentSlide].classList.add("active");
+dots[currentSlide].classList.remove("w-2.5", "bg-white/40");
+dots[currentSlide].classList.add("w-8", "bg-amber-400");
+resetSlideTimer();
+}
+function nextSlide() { goToSlide(currentSlide + 1); }
+function prevSlide() { goToSlide(currentSlide - 1); }
+function resetSlideTimer() {
+clearInterval(slideTimer);
+slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+}
+
+function initSnowfall() {
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
+let flakes = [];
+function resize() {
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+for (let i = 0; i < 40; i++) {
+flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.4 + 1, d: Math.random() * 0.75 + 0.35 });
+}
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+ctx.beginPath();
+flakes.forEach(f => { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true); });
+ctx.fill();
+flakes.forEach(f => {
+f.y += f.d;
+f.x += Math.sin(f.y * 0.02) * 0.4;
+if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+});
+requestAnimationFrame(draw);
+}
+draw();
+}
+
+function initRevealAnimations() {
+const items = document.querySelectorAll(".reveal-item");
+if (!("IntersectionObserver" in window)) {
+items.forEach(el => el.classList.add("is-visible"));
+return;
+}
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add("is-visible");
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.12 });
+items.forEach(el => observer.observe(el));
+}
+
+let toastTimer;
+function showToast(msg) {
+const el = document.getElementById("toast");
+document.getElementById("toastMsg").textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+window.onload = function () {
+goHome();
+updateCartUI();
+resetSlideTimer();
+initSnowfall();
+initRevealAnimations();
+};
+</script>
+</body>
+</html>
